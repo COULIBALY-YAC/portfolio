@@ -54,3 +54,24 @@ window.addEventListener('scroll', function() {
     }
   });
 });
+
+var nav = document.querySelector('nav');
+var navToggle = document.querySelector('.nav-toggle');
+
+if (navToggle && nav) {
+  navToggle.addEventListener('click', function() {
+    var isOpen = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen.toString());
+  });
+}
+
+navLinks.forEach(function(link) {
+  link.addEventListener('click', function() {
+    if (nav && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      if (navToggle) {
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+});
